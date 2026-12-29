@@ -4,6 +4,42 @@ Automated batch-cutting, format conversion, and story assembly for GoPro (`GX*.M
 
 ---
 
+## Workflow Overview
+
+```mermaid
+flowchart TD
+    subgraph Inputs ["1. Raw Media on External Drive (E:\Xiao_Backup\Videos\Trip_Folder)"]
+        A1["GoPro Videos<br/>(GX*.MP4 - 8-bit HEVC)"]
+        A2["iPhone Videos<br/>(*.MOV - 10-bit HDR)"]
+        A3["iPhone Photos<br/>(*.HEIC)"]
+        A4["Stock Music<br/>(*.mp3)"]
+    end
+
+    subgraph Agent ["2. Automated Processing (OpenAI Codex CLI + AGENTS.md)"]
+        B1["Launch Windows Terminal<br/>codex --ask-for-approval on-request"]
+        B2["FFmpeg: Chronological Cut<br/>3s clips every 25s -> 8-bit H.264"]
+        B3["FFmpeg: Format Fix<br/>.MOV -> 1080p 29.97fps H.264 .mp4"]
+        B4["ImageMagick: Photo Fix<br/>.HEIC -> .jpg"]
+        B5["FFmpeg: Auto-Assembly<br/>Intro + Clips + Photos + Looped Music (-18 dB) + Title"]
+    end
+
+    subgraph Outputs ["3. Output & Optional Polish"]
+        C1["_Codex_Edit\Final_Auto_Edit.mp4<br/>(Ready to watch & post)"]
+        C2["DaVinci Resolve Free (Optional)<br/>Dynamic Zoom, Text+ Titles, Audio Ducking"]
+        C3["GitHub Repo<br/>(AGENTS.md, README.md, .gitignore)"]
+    end
+
+    A1 & A2 & A3 & A4 --> B1
+    B1 --> B2 & B3 & B4
+    B2 & B3 & B4 --> B5
+    B5 --> C1
+    C1 -. "Need manual tweaks?" .-> C2
+    C2 --> C1
+    B1 -. "Version-controlled rules" .-> C3
+```
+
+---
+
 ## 1. One-Time Tool Setup (Windows PowerShell)
 
 Run these commands once on a new Windows machine to install the required command-line tools:
