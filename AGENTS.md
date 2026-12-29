@@ -1,0 +1,1 @@
+OpenAI Codex CLI automatically reads this file whenever you run codex inside a folder. It locks in your exact specs (1920x1080, 29.97 fps, 8-bit yuv420p H.264, 3-second highlights every 25 seconds, -18 dB background music, and .HEIC/.MOV conversions).
