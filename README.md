@@ -1,1 +1,1 @@
-# gopro-codex-editor
+Documents your installed tools (FFmpeg, ImageMagick, OpenAI Codex CLI, DaVinci Resolve Free), how to launch Codex with approvals enabled (codex --ask-for-approval on-request), and your copy-paste prompts.
